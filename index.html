@@ -1,1 +1,735 @@
-<h1> Hello World </h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yashwini Bansal | MSCS Systems & AI Infrastructure</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FAF8FF;
+      --bg-surface: #FFFFFF;
+      --bg-lilac: #F2ECFF;
+      --bg-lilac-hover: #E8DFFF;
+      --border-soft: #DFD5FA;
+      --accent-lavender: #B8A2F5;
+      --accent-iris: #6E56CF;
+      --accent-iris-dark: #5741B2;
+      --text-primary: #231F33;
+      --text-muted: #5C5574;
+      --shadow-soft: 0 8px 30px rgba(110, 86, 207, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(var(--border-soft) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 248, 255, 0.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent-iris);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-iris);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 54px 0 46px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-lilac);
+      border: 1px solid var(--border-soft);
+      color: var(--accent-iris);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-iris);
+      border-radius: 50%;
+      animation: pulse 2.2s infinite;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 3.2rem;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-bio strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-iris);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(110, 86, 207, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-iris-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-lilac);
+      border-color: var(--accent-lavender);
+    }
+
+    /* Animated Systems Runtime & Zero-Copy Diagram Card */
+    .diagram-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--bg-lilac);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-soft);
+    }
+
+    .window-dots span:first-child {
+      background: #D7C6FF;
+    }
+
+    .window-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .cluster-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .edge-line {
+      stroke: var(--border-soft);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+    }
+
+    .layer-box {
+      fill: var(--bg-canvas);
+      stroke: var(--accent-lavender);
+      stroke-width: 1.4;
+    }
+
+    .layer-highlight {
+      fill: var(--bg-lilac);
+      stroke: var(--accent-iris);
+      stroke-width: 1.6;
+    }
+
+    .node-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      fill: var(--text-primary);
+      text-anchor: middle;
+    }
+
+    .node-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      fill: var(--accent-iris);
+      text-anchor: middle;
+    }
+
+    .packet {
+      fill: var(--accent-iris);
+      filter: drop-shadow(0 0 4px rgba(110, 86, 207, 0.6));
+    }
+
+    .packet-ack {
+      fill: #A78BFA;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-iris);
+    }
+
+    /* Research Tags */
+    .interest-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.81rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      padding: 7px 13px;
+      border-radius: 10px;
+    }
+
+    /* Cards & Lists */
+    .card-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-lavender);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--accent-iris);
+      background: var(--bg-lilac);
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 12px;
+    }
+
+    .metrics-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .metrics-list li::before {
+      content: "→ ";
+      color: var(--accent-iris);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--accent-iris);
+      background: var(--bg-lilac);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 30px 0 44px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    @media (max-width: 768px) {
+      .hero, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 34px;
+      }
+      h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">~/yashwini-bansal</a>
+      <ul class="nav-links">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Systems Builds</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="cv.pdf" target="_blank">CV</a></li>
+      </ul>
+    </div>
+  </header>
+
+    <main class="container">
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>MSCS Applicant · Systems &amp; AI Infrastructure (Fall 2027)</span>
+        </div>
+        <h1>Yashwini Bansal</h1>
+        <p class="hero-bio">
+          I am a Member of Technical Staff at <strong>D. E. Shaw &amp; Co.</strong> and a CS graduate from <strong>IIT (BHU), Varanasi</strong> (GPA 9.10/10). I build low-latency data engines, zero-copy runtimes, and dependable infrastructure at the intersection of <strong>operating systems</strong> and <strong>machine learning workloads</strong>.
+        </p>
+        <div class="cta-row">
+          <a href="cv.pdf" class="btn btn-primary" target="_blank">Download CV</a>
+          <a href="https://linkedin.com" class="btn btn-secondary" target="_blank">LinkedIn</a>
+          <a href="mailto:yashwini.cse.iitbhu@gmail.com" class="btn btn-secondary">Email</a>
+        </div>
+      </div>
+
+      <div class="diagram-card" aria-label="Animated zero-copy CSR graph traversal and runtime scheduler diagram">
+        <div class="window-bar">
+          <div class="window-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="window-title">runtime-sched · zero-copy CSR</span>
+        </div>
+        <svg class="cluster-svg" viewBox="0 0 320 225" role="img">
+          <!-- Connection Edges -->
+          <path d="M 160 56 L 74 114" class="edge-line" fill="none" />
+          <path d="M 160 56 L 246 114" class="edge-line" fill="none" />
+          <path d="M 74 148 L 160 180" class="edge-line" fill="none" />
+          <path d="M 246 148 L 160 180" class="edge-line" fill="none" />
+
+          <!-- Animated Data & Control Packets -->
+          <circle r="3.5" class="packet">
+            <animateMotion dur="2.2s" repeatCount="indefinite" path="M 160 56 L 74 114" />
+          </circle>
+          <circle r="3.5" class="packet">
+            <animateMotion dur="2.2s" begin="0.4s" repeatCount="indefinite" path="M 160 56 L 246 114" />
+          </circle>
+          <circle r="3" class="packet-ack">
+            <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M 74 148 L 160 180" />
+          </circle>
+          <circle r="3" class="packet-ack">
+            <animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite" path="M 246 148 L 160 180" />
+          </circle>
+
+          <!-- Top Node: Python / Agent Runtime -->
+          <rect x="76" y="18" width="168" height="38" rx="9" class="layer-highlight" />
+          <text x="160" y="35" class="node-label">Python / Agent Runtime</text>
+          <text x="160" y="48" class="node-sub">pybind11 · zero-copy view</text>
+
+          <!-- Middle Left Node: C++ CSR Engine -->
+          <rect x="10" y="110" width="128" height="38" rx="9" class="layer-box" />
+          <text x="74" y="127" class="node-label">C++ CSR Engine</text>
+          <text x="74" y="140" class="node-sub">1M nodes · 100s → 2s</text>
+
+          <!-- Middle Right Node: Task Scheduler -->
+          <rect x="182" y="110" width="128" height="38" rx="9" class="layer-box" />
+          <text x="246" y="127" class="node-label">Task Scheduler</text>
+          <text x="246" y="140" class="node-sub">mem &amp; compute isolation</text>
+
+          <!-- Bottom Node: OS Kernel & Hardware -->
+          <rect x="76" y="176" width="168" height="38" rx="9" class="layer-highlight" />
+          <text x="160" y="193" class="node-label">OS Kernel &amp; Hardware</text>
+          <text x="160" y="206" class="node-sub">cache-local · async I/O</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Research Interests -->
+    <section id="research">
+      <div class="section-header">
+        <h2>Research Interests</h2>
+        <span class="section-tag">cat /proc/research_focus</span>
+      </div>
+      <div class="interest-grid">
+        <span class="tag">ML Systems &amp; AI Inference Infrastructure</span>
+        <span class="tag">Runtime Scheduling &amp; Resource Management</span>
+        <span class="tag">Operating Systems &amp; Concurrency</span>
+        <span class="tag">High-Performance Data Representations</span>
+        <span class="tag">Compilers &amp; Query Engines</span>
+      </div>
+    </section>
+
+    <!-- Industry & Research Experience -->
+    <section id="experience">
+      <div class="section-header">
+        <h2>Industry &amp; Research Experience</h2>
+        <span class="section-tag">history --systems</span>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">D. E. Shaw &amp; Co. · Member, Technical Staff</h3>
+            <span class="card-meta">Jun 2025 – Present</span>
+          </div>
+          <div class="card-subtitle">Compliance Technology</div>
+          <ul class="metrics-list">
+            <li>Re-engineered a 1M-node ownership-position graph engine in C++ using compressed sparse row (CSR) adjacency and zero-copy <code>pybind11</code> bindings, cutting traversal time from <strong>100s to 2s</strong>.</li>
+            <li>Built and shipped a verifiable regulatory-disclosure engine across 34 European jurisdictions, compressing a 3-hour vendor run plus a day of manual reconciliation into a <strong>10-minute automated run</strong>.</li>
+            <li>Replaced a rigid legacy pipeline with a modular registry/factory architecture, turning new data-source onboarding into a declarative config change.</li>
+            <li>Created and packaged a self-service LLM engineering progress-report tool adopted across multiple internal teams.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-pill">C++</span>
+            <span class="tech-pill">pybind11</span>
+            <span class="tech-pill">CSR Graphs</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">LLM Workflows</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">Google · Software Engineering Intern &amp; STEP Intern</h3>
+            <span class="card-meta">May–Aug 2024 · May–Jul 2023</span>
+          </div>
+          <div class="card-subtitle">Google Search &amp; Google Cloud Security (Received Return Full-Time Offer)</div>
+          <ul class="metrics-list">
+            <li><strong>Google Search (2024):</strong> Designed an LLM-assisted code-migration workflow for automated God-object decomposition using gRPC components, achieving a <strong>0.86 mean CodeBLEU</strong> score.</li>
+            <li><strong>Google Cloud Security (2023):</strong> Built <code>aoss-verifier</code>, an open-source Go CLI for cryptographic package signature verification and build-provenance validation.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-pill">Go</span>
+            <span class="tech-pill">gRPC</span>
+            <span class="tech-pill">Supply-Chain Security</span>
+            <span class="tech-pill">Program Analysis</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">B.Tech. Research · Neonatal MRI Skull Stripping</h3>
+            <span class="card-meta">Jan 2024 – Dec 2024</span>
+          </div>
+          <div class="card-subtitle">Advised by Profs. Rajeev Srivastava &amp; Pratik Chattopadhyay · Selected for IndiaAI Mission Fellowship</div>
+          <ul class="metrics-list">
+            <li>Designed a parameter-efficient 3D domain-adaptation U-Net for resource-constrained medical imaging on a single Kaggle T4 GPU.</li>
+            <li>Achieved final Dice scores of <strong>0.965 (adult)</strong> and <strong>0.837 (neonatal)</strong> without requiring high-end cluster compute.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-pill">PyTorch</span>
+            <span class="tech-pill">3D U-Net</span>
+            <span class="tech-pill">Domain Adaptation</span>
+            <span class="tech-pill">Resource-Efficient ML</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">WorldQuant Research · Part-Time Research Consultant</h3>
+            <span class="card-meta">Jun 2023 – Jun 2025</span>
+          </div>
+          <div class="card-subtitle">Gold Level, WorldQuant Challenge</div>
+          <ul class="metrics-list">
+            <li>Developed evolutionary genetic search algorithms over symbolic alpha expressions using structured crossover, mutation, and Sharpe-ratio fitness evaluation.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-pill">Genetic Algorithms</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Quantitative Modeling</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+        <!-- Selected Systems Builds -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Selected Systems Builds</h2>
+        <span class="section-tag">ls -la ./systems_projects</span>
+      </div>
+
+      <div class="two-col">
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">Limit-Order-Book Exchange Simulator</h3>
+            <span class="card-meta">C++</span>
+          </div>
+          <p class="card-desc">
+            Price-time-priority matching engine with pre-trade cash/share risk checks and asynchronous background logging to keep disk I/O off the critical matching path.
+          </p>
+          <ul class="metrics-list">
+            <li>Processed 1K end-to-end orders in <strong>35 ms (28.6K orders/sec)</strong>.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-pill">C++</span>
+            <span class="tech-pill">Lock-Free / Async I/O</span>
+            <span class="tech-pill">Low-Latency</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">Thread-Safe Caching Template Library</h3>
+            <span class="card-meta">C++</span>
+          </div>
+          <p class="card-desc">
+            Header-only concurrent cache supporting pluggable O(1) LRU, LFU, FIFO, and LIFO eviction policies with fine-grained synchronization.
+          </p>
+          <ul class="metrics-list">
+            <li>Sustained <strong>5M LRU cache hits in &lt;400 ms</strong> on a 65K-entry cache.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-pill">C++ Templates</span>
+            <span class="tech-pill">Concurrency</span>
+            <span class="tech-pill">O(1) Eviction</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">Pascal Compiler &amp; Interpreter</h3>
+            <span class="card-meta">C / YACC</span>
+          </div>
+          <p class="card-desc">
+            End-to-end compiler frontend and tree-walking execution engine featuring custom lexical analysis, YACC grammar parsing, AST construction, scoped symbol tables, and static type checking.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-pill">C</span>
+            <span class="tech-pill">Lex / YACC</span>
+            <span class="tech-pill">AST &amp; Type Checking</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">Relational-Algebra Query Engine</h3>
+            <span class="card-meta">C++</span>
+          </div>
+          <p class="card-desc">
+            In-memory query execution engine supporting nested expression tokenization, stack-based parsing, relational joins, duplicate-eliminating set operations, projection, and schema validation.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-pill">C++</span>
+            <span class="tech-pill">Query Execution</span>
+            <span class="tech-pill">Parsers</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Honors & Leadership -->
+    <section id="community">
+      <div class="section-header">
+        <h2>Honors &amp; Leadership</h2>
+        <span class="section-tag">uname -a</span>
+      </div>
+
+      <div class="two-col">
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">Competitions &amp; Fellowships</h3>
+          </div>
+          <ul class="metrics-list" style="margin-bottom: 0;">
+            <li><strong>IMC Prosperity 2025:</strong> Global Rank 10</li>
+            <li><strong>Google Kick Start 2022:</strong> Global Rank 650</li>
+            <li><strong>Codeforces Expert (1600):</strong> Best Ranks 243 &amp; 845</li>
+            <li><strong>IndiaAI Mission Fellowship:</strong> Selected Researcher (2024)</li>
+            <li><strong>JEE Advanced 2021:</strong> AIR 1531 · <strong>KVPY SX:</strong> AIR 889</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">Founding &amp; Mentorship</h3>
+          </div>
+          <ul class="metrics-list" style="margin-bottom: 0;">
+            <li><strong>The Quant Club, IIT BHU (Co-Founder &amp; Jt. Secy):</strong> Scaled community from 10 to 1,000+ members and led technical workshops.</li>
+            <li><strong>Codess.Cafe (Mentor):</strong> Mentored 20 collegiate women across two cohorts in systems and software careers.</li>
+            <li><strong>Competitive Programming Group, IIT BHU:</strong> Core member organizing contests and freshers' orientations.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Yashwini Bansal · B.Tech. CSE, IIT (BHU) Varanasi · Built with HTML, CSS &amp; SVG
+    </div>
+  </footer>
+
+</body>
+</html>
